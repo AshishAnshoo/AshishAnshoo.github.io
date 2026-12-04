@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashish Sharma — CV (Senior SDET, Mobile &amp; Web3)</title>
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+  :root { --ink: #1a1a1a; --muted: #555; --line: #e3e3e3; --link: #1d4ed8; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font: 10.6pt/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .page { max-width: 176mm; margin: 0 auto; }
+  h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; letter-spacing: -.2px; }
+  h1 { font-size: 25pt; margin: 0 0 4pt; line-height: 1.1; }
+  h2 { font-size: 15.5pt; margin: 17pt 0 6pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  a { color: var(--link); }
+  .title { font-weight: 600; margin-bottom: 6pt; }
+  .contact { margin-bottom: 6pt; }
+  .avail { font-weight: 600; }
+  .job { margin: 0 0 3pt; break-after: avoid; }
+  .job b { font-weight: 650; }
+  .ctx { margin-bottom: 4pt; }
+  ul { margin: 0 0 9pt; padding-left: 16pt; }
+  li { margin: 0 0 3pt; break-inside: avoid; }
+  table { border-collapse: collapse; width: 92%; margin: 6pt 0 4pt; font-size: 10.4pt; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 5pt 8pt; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; font-weight: 400; color: var(--muted); }
+  td:first-child { width: 36%; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body><div class="page">
+
+<h1>Ashish Sharma</h1>
+<p class="title">Senior QA Automation Engineer (SDET) · Mobile, Web &amp; Web3 Test Automation</p>
+<p class="contact">Chandigarh, India · Open to Remote and to relocation · +91 9815887272 ·
+  <a href="mailto:ashisharmanshoo.27@gmail.com">ashisharmanshoo.27@gmail.com</a> ·
+  <a href="https://www.linkedin.com/in/qaengineer-ashish-sharma">linkedin.com/in/qaengineer-ashish-sharma</a> ·
+  Portfolio: <a href="https://ashishanshoo.github.io">ashishanshoo.github.io</a></p>
+<p class="avail">Available to join from 1 January 2027 (immediate joiner)</p>
+
+<h2>Summary</h2>
+<p>ISTQB-certified SDET with 6+ years in software quality, specialising in end-to-end automation for crypto wallets and Web3 products across iOS, Android and the browser. At Pera Wallet (Algorand Foundation) I designed and built three test-automation repositories from scratch — iOS, Android and the browser extension — using Robot Framework with Appium and Playwright (Browser library) on BrowserStack real devices. The mobile suites run as the release gate in CI for every staging build. Known for root-causing release blockers down to the native layer, cutting regression runtime and turning flaky suites into trusted signals. Experienced working remotely with distributed European teams.</p>
+
+<h2>Experience</h2>
+<p class="job"><b>Software QA Automation Engineer — Pera Wallet, Algorand Foundation</b> · May 2025 – Dec 2026 · Remote (contract)</p>
+<p class="ctx">Non-custodial Algorand + Ethereum crypto wallet (React Native, iOS &amp; Android, browser extension)</p>
+<ul>
+  <li><b>Designed and built three automation repositories from scratch</b> — iOS, Android and browser extension — and own the full E2E program: 240+ cross-platform cases in the app monorepo plus two device-test repos kept at feature parity (~300 cases each).</li>
+  <li><b>Browser-extension automation:</b> built the extension wallet suite with Robot Framework Browser library (Playwright), mirroring the mobile suites' core wallet flows and extending toward full parity.</li>
+  <li>Mobile suites run as the <b>release smoke gate in Bitrise CI</b> for every staging build. Added <b>GitHub Actions</b> quality gates (lint, value-assertion and tap-safety checks, and an on-chain send-address guard) that block risky test code before merge.</li>
+  <li>Automated critical money paths: onboarding &amp; account recovery, Send/Receive, Swap, Staking, WalletConnect dApp sessions, Multisig / shared accounts, Onramp, Cloud Backup, Ethereum multichain and the Pera debit-card module.</li>
+  <li>Root-caused release-blocking defects from device logs and crash traces, including an R8/WorkManager startup crash, a React Native Fabric view crash (verified the fix with A/B builds) and an iOS App Group/keychain failure after BrowserStack re-signing, fixed with a reusable IPA patch script.</li>
+  <li>Cut full-regression time by moving from 1 to 5 parallel BrowserStack sessions and removing on-failure screenshot overhead that took 37% of runtime. Traced a 43-failure CI run to a single keycode bug and fixed it across 20 call sites.</li>
+  <li>Contributed testIDs to the React Native app through PRs, running full local CI before each push. Worked with developers and product in Agile release cycles with a distributed European team; filed triaged Jira defects.</li>
+</ul>
+
+<div class="keep">
+<p class="job"><b>Senior Software Engineer – Test — Antier Solutions</b> · Jul 2022 – Apr 2025 · Mohali</p>
+<p class="ctx">Blockchain / Web3 product development company</p>
+<ul>
+  <li>Tested Web3, web and mobile (iOS/Android) products end to end: functional, regression and release validation.</li>
+  <li>Built UI automation with Selenium WebDriver + Python/pytest and Katalon Studio, and mobile automation with Appium on BrowserStack.</li>
+  <li>Ran API testing with Postman and Swagger, plus performance, load and stress testing with JMeter.</li>
+</ul>
+</div>
+
+<div class="keep">
+<p class="job"><b>Software QA Engineer (QA Lead) — Innow8 Apps</b> · Aug 2021 – Mar 2022 · Mohali</p>
+<ul>
+  <li>Led QA for iOS and Android consumer and gaming apps: test cases, test cycles, regression and retesting in Agile sprints.</li>
+  <li>Managed build validation through Xcode and TestFlight; trained and mentored new QA team members.</li>
+</ul>
+</div>
+
+<div class="keep">
+<p class="job"><b>Portal Support Engineer (Web &amp; Mobile Apps) — Pozitive Energy</b> · Sep 2019 – Sep 2020 · Chandigarh / Ahmedabad</p>
+<ul>
+  <li>Supported and tested customer-facing web and mobile portals; reproduced, triaged and troubleshot production issues with engineering.</li>
+</ul>
+</div>
+
+<p class="job"><b>Engineering internships</b> — Software testing intern (Delhi, 2015) · All India Radio, Prasar Bharati (Shimla, 2013)</p>
+
+<div>
+<h2>Technical skills</h2>
+<table>
+  <tr><th>Area</th><th>Tools</th></tr>
+  <tr><td>Mobile automation</td><td>Appium, Robot Framework (AppiumLibrary), BrowserStack App Automate, Android &amp; iOS real-device testing, Xcode, TestFlight</td></tr>
+  <tr><td>Web &amp; extension automation</td><td>Playwright (Robot Framework Browser library), Selenium WebDriver, pytest, Katalon Studio</td></tr>
+  <tr><td>API &amp; performance</td><td>Postman, Swagger / REST API testing, JMeter (load, stress, performance)</td></tr>
+  <tr><td>CI/CD &amp; tooling</td><td>Bitrise, GitHub Actions, Git/GitHub, Jira, Qase, pre-commit quality gates</td></tr>
+  <tr><td>Languages</td><td>Python, Robot Framework, Bash; reads TypeScript / React Native</td></tr>
+  <tr><td>Domain</td><td>Web3 &amp; crypto wallets (Algorand, Ethereum/EVM), WalletConnect, DeFi swaps, staking, multisig, onramp</td></tr>
+  <tr><td>Practices</td><td>Test strategy, regression &amp; release gating, flaky-test triage, root-cause analysis, Agile/Scrum</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h2>Certifications</h2>
+<ul>
+  <li>ISTQB Certified Tester – Foundation Level (CTFL), 2025</li>
+  <li>Lean Six Sigma White Belt – CSSC, 2024</li>
+</ul>
+</div>
+
+<div class="keep">
+<h2>Education</h2>
+<p><b>B.Tech, Electrical, Electronics &amp; Communication Engineering</b> — Sri Sukhmani Institute of Engineering &amp; Technology, Dera Bassi (Punjab Technical University) · First Division · <i>2019</i></p>
+</div>
+
+</div></body>
+</html>
