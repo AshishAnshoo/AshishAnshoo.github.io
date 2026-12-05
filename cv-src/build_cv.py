@@ -36,10 +36,10 @@ VARIANTS = {
         "title": "Senior QA Engineer (SDET) · Manual &amp; Automation Testing · Mobile, Web &amp; Web3",
         "summary": (
             "QA engineer and SDET with 6+ years testing mobile, web and API products, both hands-on and through "
-            "automation. I have tested consumer and gaming apps, customer web portals and blockchain products, led a "
-            "QA team, and most recently built a crypto wallet's entire end-to-end automation — iOS, Android and the "
-            "browser extension — from scratch as the release gate in CI. ISTQB-certified; used to working remotely "
-            "with European teams."
+            "automation. Before my current role I tested 7 products across two companies — from consumer and gaming "
+            "apps to a crypto exchange, wallets and an NFT marketplace — and led a QA team of 4. Most recently I built "
+            "a crypto wallet's entire end-to-end automation (iOS, Android and the browser extension) from scratch as "
+            "the release gate in CI. ISTQB-certified; used to working remotely with European teams."
         ),
         "pera": [
             "<b>Built three test-automation repositories from scratch</b>: Android (294 cases), iOS (283) and the "
@@ -72,7 +72,7 @@ VARIANTS = {
         "title": "Senior QA Engineer (SDET) · Web3 &amp; Crypto Wallets · Mobile, Web &amp; Browser Extension",
         "summary": (
             "QA engineer and SDET with 4+ years in blockchain and crypto, inside 6+ years of software testing. I "
-            "have tested crypto exchanges, wallets and NFT marketplaces, and most recently built the complete "
+            "have tested 7 products across two companies, including a crypto exchange, wallets and an NFT marketplace, and most recently built the complete "
             "end-to-end automation for Pera Wallet — a non-custodial Algorand + Ethereum wallet — across iOS, "
             "Android and the browser extension, running as the release gate in CI. Strong on the flows where real "
             "funds move: send, swap, staking, multisig and dApp connections. ISTQB-certified; remote with European teams."
@@ -105,7 +105,7 @@ VARIANTS = {
 }
 
 ANTIER = [
-    "Tested <b>7 products</b> end to end — including a crypto exchange, crypto wallets and an NFT marketplace — "
+    "Tested Web3 products end to end — including a crypto exchange, crypto wallets and an NFT marketplace — "
     "on web, iOS and Android, as part of a QA team of 9+.",
     "Manual testing: wrote test plans and test cases, ran functional, regression and release testing, and "
     "logged and verified defects in Jira.",
@@ -123,7 +123,7 @@ INNOW8 = [
 CSS = """
 @page { size: A4; margin: 13mm 15mm; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; color: #1a1a1a; font: 10.3pt/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+body { margin: 0; color: #1a1a1a; font: 10.3pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; font-kerning: none; font-variant-ligatures: none; text-rendering: optimizeSpeed; }
 a { color: #1d4ed8; text-decoration: none; }
 h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; }
 h1 { font-size: 23pt; margin: 0 0 2pt; line-height: 1.1; }
