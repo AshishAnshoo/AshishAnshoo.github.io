@@ -89,6 +89,12 @@
   h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 0 0 6px; }
   .kicker { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
   .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gallery figure { margin: 0; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .4s ease; }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .gallery figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 680px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure:first-child { grid-column: 1 / -1; } .gallery figure:first-child img { aspect-ratio: 4 / 3; } }
 
   /* cards */
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -310,6 +316,18 @@
       <p style="margin:0"><b>B.Tech, Electrical, Electronics &amp; Communication Engineering</b><br>
       <span style="color:var(--muted)">Sri Sukhmani Institute of Engineering &amp; Technology, Dera Bassi (Punjab Technical University) · First Division · 2019</span></p>
     </div>
+  </div>
+</section>
+
+<section id="beyond" class="wrap">
+  <div class="kicker">Beyond work</div>
+  <h2>Off the keyboard</h2>
+  <p class="sub">When I'm not breaking wallets before users can, I'm usually on a mountain road in the Himalayas.
+    Long drives at high altitude teach the same thing good testing does: plan for the worst, check everything, and stay calm when it goes sideways.</p>
+  <div class="gallery">
+    <figure><img src="img/hikkim.jpg" alt="Ashish next to a pickup truck at Hikkim, Spiti" loading="lazy" width="900" height="1126"><figcaption>Hikkim, Spiti · the world's highest post office</figcaption></figure>
+    <figure><img src="img/spiti.jpg" alt="Ashish resting on a bench with snow-dusted mountains behind" loading="lazy" width="900" height="1126"><figcaption>Spiti Valley, Himachal Pradesh</figcaption></figure>
+    <figure><img src="img/himalaya.jpg" alt="Ashish on a balcony with snow peaks and prayer flags behind" loading="lazy" width="900" height="1125"><figcaption>Snow peaks and prayer flags, Himachal</figcaption></figure>
   </div>
 </section>
 
