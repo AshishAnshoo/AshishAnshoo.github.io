@@ -97,6 +97,7 @@
   @media (max-width: 680px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure:first-child { grid-column: 1 / -1; } .gallery figure:first-child img { aspect-ratio: 4 / 3; } }
 
   /* cards */
+  .subhead { font-size: 15px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin: 36px 0 14px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
@@ -159,10 +160,10 @@
   <img class="avatar" src="photo.jpg" width="200" height="200" alt="Photo of Ashish Sharma">
   <span class="pill">Available from 1 January 2027 · Remote or relocation</span>
   <h1>Ashish Sharma</h1>
-  <p class="role">Senior QA Automation Engineer (SDET) · Mobile, Web &amp; Web3</p>
-  <p class="lede">I make <b>crypto wallets safe to ship</b>. I design end-to-end test automation across
-    iOS, Android and the browser, wire it into CI as a release gate, and dig into the
-    hard failures until the root cause is found, not just the symptom.</p>
+  <p class="role">Senior QA Engineer (SDET) · Manual &amp; Automation · Mobile, Web &amp; Web3</p>
+  <p class="lede">I make software <b>safe to ship</b>, from consumer and gaming apps to <b>crypto wallets</b>.
+    For 6+ years I've tested mobile, web and API products both hands-on and with automation. Most recently I built the
+    end-to-end automation for a crypto wallet across iOS, Android and the browser, and wired it into CI as a release gate.</p>
   <div class="cta">
     <a class="btn primary" href="Ashish_Sharma_CV.pdf" download>↓ Download CV</a>
     <a class="btn" href="https://www.linkedin.com/in/qaengineer-ashish-sharma" target="_blank" rel="noopener">LinkedIn</a>
@@ -185,7 +186,7 @@
 <section id="work" class="wrap">
   <div class="kicker">Highlights</div>
   <h2>What I've built</h2>
-  <p class="sub">Highlights from my work on Pera Wallet, a non-custodial Algorand + Ethereum crypto wallet used across iOS, Android and the browser.</p>
+  <p class="sub">Most recently: Pera Wallet, a non-custodial Algorand + Ethereum crypto wallet used across iOS, Android and the browser.</p>
   <div class="cards">
     <article class="card">
       <div class="tag">Release quality</div>
@@ -208,6 +209,30 @@
         a React Native Fabric view crash (fix verified with A/B builds) and an iOS keychain failure after re-signing,
         which I fixed with a reusable IPA patch script.</p>
       <div class="result">Blockers diagnosed with evidence, not guesses.</div>
+    </article>
+  </div>
+  <h3 class="subhead">Across my career</h3>
+  <div class="cards">
+    <article class="card">
+      <div class="tag">Manual testing</div>
+      <h3>Hands-on testing that finds real bugs</h3>
+      <p>Test planning, test case design, exploratory, functional, regression and release testing for iOS, Android
+        and web products, from consumer and gaming apps to Web3 platforms. Clear, reproducible defect reports in Jira.</p>
+      <div class="result">Automation decides what to repeat; manual testing finds what nobody scripted.</div>
+    </article>
+    <article class="card">
+      <div class="tag">Web, API &amp; performance</div>
+      <h3>Beyond the UI</h3>
+      <p>Web automation with Selenium WebDriver + Python/pytest and Katalon Studio, API testing with Postman and Swagger,
+        and load, stress and performance testing with JMeter.</p>
+      <div class="result">Quality checked at every layer, not just the screen.</div>
+    </article>
+    <article class="card">
+      <div class="tag">Leadership</div>
+      <h3>Leading QA and supporting users</h3>
+      <p>Led QA for iOS and Android apps in Agile sprints, owned build validation through Xcode and TestFlight, and
+        mentored new testers. Earlier, I reproduced and triaged production issues for customer web and mobile portals.</p>
+      <div class="result">I think like the user, the developer and the release manager.</div>
     </article>
   </div>
 </section>
@@ -279,8 +304,12 @@
 <section id="skills" class="wrap">
   <div class="kicker">Toolkit</div>
   <h2>Skills</h2>
-  <p class="sub">The tools I use every day, grouped by what they're for.</p>
+  <p class="sub">How I test and the tools I use, grouped by what they're for.</p>
   <div class="skills">
+    <div class="card skill"><h3>Manual &amp; functional testing</h3><div class="chips">
+      <span class="chip">Test planning</span><span class="chip">Test case design</span><span class="chip">Exploratory testing</span>
+      <span class="chip">Functional &amp; regression</span><span class="chip">Smoke &amp; sanity</span><span class="chip">Release validation</span>
+      <span class="chip">Cross-device testing</span><span class="chip">Defect reporting &amp; triage</span></div></div>
     <div class="card skill"><h3>Mobile automation</h3><div class="chips">
       <span class="chip">Appium</span><span class="chip">Robot Framework</span><span class="chip">AppiumLibrary</span>
       <span class="chip">BrowserStack</span><span class="chip">iOS &amp; Android real devices</span><span class="chip">Xcode</span><span class="chip">TestFlight</span></div></div>
@@ -296,9 +325,12 @@
     <div class="card skill"><h3>Languages</h3><div class="chips">
       <span class="chip">Python</span><span class="chip">Robot Framework</span><span class="chip">Bash</span>
       <span class="chip">Reads TypeScript / React Native</span></div></div>
-    <div class="card skill"><h3>Web3 domain</h3><div class="chips">
+    <div class="card skill"><h3>Web3 &amp; crypto</h3><div class="chips">
       <span class="chip">Algorand</span><span class="chip">Ethereum / EVM</span><span class="chip">WalletConnect</span>
       <span class="chip">DeFi swaps</span><span class="chip">Staking</span><span class="chip">Multisig</span><span class="chip">Onramp</span></div></div>
+    <div class="card skill"><h3>Products I've tested</h3><div class="chips">
+      <span class="chip">Crypto wallets &amp; Web3</span><span class="chip">Browser extensions</span><span class="chip">Consumer mobile apps</span>
+      <span class="chip">Gaming apps</span><span class="chip">Customer web portals</span></div></div>
   </div>
 </section>
 
