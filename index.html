@@ -52,6 +52,11 @@
 
   /* hero */
   header.hero { padding-top: 72px; padding-bottom: 48px; }
+  header.hero { position: relative; }
+  .avatar { display: block; width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--bg, #fff); box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(0,0,0,.18); }
+  @media (min-width: 1040px) { .avatar { position: absolute; right: 20px; top: 110px; } }
+  @media (max-width: 1039px) { .avatar { width: 112px; height: 112px; margin-bottom: 20px; } }
   .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent);
           background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -145,6 +150,7 @@
 
 <main id="top">
 <header class="hero wrap">
+  <img class="avatar" src="photo.jpg" width="200" height="200" alt="Photo of Ashish Sharma">
   <span class="pill">Available from 1 January 2027 · Remote or relocation</span>
   <h1>Ashish Sharma</h1>
   <p class="role">Senior QA Automation Engineer (SDET) · Mobile, Web &amp; Web3</p>
