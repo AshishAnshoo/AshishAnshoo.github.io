@@ -1,7 +1,9 @@
 *** Settings ***
 Documentation       End-to-end checks for https://ashishanshoo.github.io.
-...                 Runs in GitHub Actions on every push (the site only deploys if these pass)
-...                 and once a day against the live site, to catch links that break on their own.
+...                 GitHub Actions runs them on every push and once a day against a local copy of the
+...                 commit (the site only deploys if they pass), then re-runs the smoke tests against
+...                 the live site after deploying. Tags: smoke = core checks, external = depends on
+...                 other websites (cannot block a deploy on push; fails the daily run).
 Resource            resources/portfolio.resource
 Suite Setup         Start Browser
 Test Setup          Open Portfolio
@@ -58,20 +60,27 @@ Menu Links Scroll To Their Sections
     FOR    ${section}    IN    work    code    experience    skills    contact
         Click    css=nav a[href="#${section}"]
         Wait For Condition    Url    should end with    \#${section}
-        Wait Until Keyword Succeeds    3s    200ms    Section Should Be In View    ${section}
+        Wait For Scrolling To Stop
+        Section Should Be In View    ${section}
     END
 
 Every Image Loads And Has A Description
     [Documentation]    Broken images look bad; images without alt text are an accessibility failure.
+    ...                Loading is checked for the site's own images; other sites' images (the GitHub
+    ...                status badge) are covered by the alt-text check only, so GitHub can't block a deploy.
     [Tags]    a11y
     ${problems}=    Evaluate JavaScript    ${None}
     ...    async () => {
     ...        const imgs = [...document.images];
     ...        imgs.forEach(i => { i.loading = 'eager'; });
     ...        await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
-    ...        return imgs.filter(i => !i.naturalWidth || !i.alt.trim()).map(i => i.src);
+    ...        const own = i => new URL(i.src).origin === location.origin;
+    ...        return [
+    ...            ...imgs.filter(i => own(i) && !i.naturalWidth).map(i => 'did not load: ' + i.src),
+    ...            ...imgs.filter(i => !i.alt.trim()).map(i => 'no alt text: ' + i.src),
+    ...        ];
     ...    }
-    Should Be Empty    ${problems}    Broken or undescribed images: ${problems}
+    Should Be Empty    ${problems}    Image problems: ${problems}
 
 Site Files Are All Reachable
     [Documentation]    Images, both CVs and the link-preview thumbnail must exist on the site itself.
@@ -109,6 +118,8 @@ Page Has No JavaScript Errors
     ${errors}=    Evaluate JavaScript    ${None}
     ...    () => performance.getEntriesByType('resource').filter(r => r.responseStatus >= 400).map(r => r.name)
     Should Be Empty    ${errors}    Files failed to load: ${errors}
+    ${crashes}=    Get Page Errors
+    Should Be Empty    ${crashes}    Uncaught JavaScript errors: ${crashes}
     ${logs}=    Get Console Log
     ${js_errors}=    Evaluate    [m for m in $logs if m.get('type') == 'error']
     Should Be Empty    ${js_errors}    Console errors: ${js_errors}

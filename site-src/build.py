@@ -22,7 +22,7 @@ from markupsafe import Markup, escape
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 OUTPUT = ROOT / "index.html"
-TESTS = ROOT / "tests" / "portfolio.robot"
+TESTS = ROOT / "tests"
 
 REQUIRED = ("site", "person", "contact", "nav", "stats", "highlights", "code",
             "experience", "skills", "certifications", "education", "beyond", "footer")
@@ -38,8 +38,12 @@ def digits(text: str) -> str:
     return re.sub(r"\D", "", str(text))
 
 
-def count_robot_tests(path: Path) -> int:
-    """Number of test cases in a .robot file, so the site never states a stale count."""
+def count_robot_tests(folder: Path) -> int:
+    """Number of test cases in all .robot files (what CI runs), so the site never states a stale count."""
+    return sum(_count_in_file(f) for f in sorted(folder.rglob("*.robot")))
+
+
+def _count_in_file(path: Path) -> int:
     count, in_tests = 0, False
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("***"):
@@ -54,7 +58,22 @@ def load_content() -> dict:
     missing = [key for key in REQUIRED if key not in data]
     if missing:
         sys.exit(f"content.yaml is missing: {', '.join(missing)}")
+    empty = list(_empty_values(data))
+    if empty:
+        sys.exit("content.yaml has empty values (often an unquoted comma inside { }): " + ", ".join(empty))
     return data
+
+
+def _empty_values(node, path="content"):
+    """Yield the path of every null/empty value, so a YAML slip can't silently blank part of the page."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _empty_values(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            yield from _empty_values(value, f"{path}[{i}]")
+    elif node is None or (isinstance(node, str) and not node.strip()):
+        yield path
 
 
 def render() -> str:

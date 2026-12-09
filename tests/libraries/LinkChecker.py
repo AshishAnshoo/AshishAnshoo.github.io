@@ -3,6 +3,7 @@
 Browser-side fetch() cannot read cross-origin status codes, so external links are
 checked from Python instead.
 """
+import time
 import urllib.error
 import urllib.request
 
@@ -14,11 +15,17 @@ BOT_BLOCKED = {"linkedin.com": {999}}
 
 USER_AGENT = "Mozilla/5.0 (portfolio link check; +https://ashishanshoo.github.io)"
 
+# Answers that usually mean "try again later", not "this link is dead".
+TRANSIENT = {429, 500, 502, 503, 504}
+ATTEMPTS = 3          # first try + 2 retries
+BACKOFF_SECONDS = 3   # wait 3s, then 6s
+
 
 @library(scope="GLOBAL")
 class LinkChecker:
 
-    def _status(self, url, timeout):
+    def _status_once(self, url, timeout):
+        """One check: HEAD first (cheap), GET if the server refuses HEAD."""
         for method in ("HEAD", "GET"):
             req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
             try:
@@ -31,6 +38,17 @@ class LinkChecker:
             except Exception as err:  # DNS, TLS, timeout
                 return f"error: {err.__class__.__name__}: {err}"
         return "error: no response"
+
+    def _status(self, url, timeout):
+        """Retries network errors and 'try later' answers; a real 404 is returned at once."""
+        for attempt in range(1, ATTEMPTS + 1):
+            status = self._status_once(url, timeout)
+            transient = isinstance(status, str) or status in TRANSIENT
+            if not transient or attempt == ATTEMPTS:
+                return status
+            logger.info(f"{url} answered {status}; retrying ({attempt}/{ATTEMPTS - 1})")
+            time.sleep(BACKOFF_SECONDS * attempt)
+        return status
 
     @keyword("Link Should Be Reachable")
     def link_should_be_reachable(self, url, timeout=20):

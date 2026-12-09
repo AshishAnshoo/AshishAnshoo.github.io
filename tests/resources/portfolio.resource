@@ -56,11 +56,30 @@ Current Theme Should Be
     Get Attribute    html    data-theme    ==    ${theme}
 
 Section Should Be In View
-    [Documentation]    After clicking a menu link, the section's heading must be on screen.
+    [Documentation]    After clicking a menu link, the section's label must be visible:
+    ...                below the sticky menu bar (not hidden under it) and above the bottom of the screen.
     [Arguments]    ${section_id}
-    ${top}=    Get BoundingBox    css=#${section_id}    y
-    ${height}=    Evaluate JavaScript    ${None}    () => window.innerHeight
-    Should Be True    -5 <= ${top} < ${height}    \#${section_id} is not on screen (top=${top})
+    ${nav_bottom}=    Evaluate JavaScript    nav    (nav) => nav.getBoundingClientRect().bottom
+    ${label_top}=    Get BoundingBox    css=#${section_id} .kicker    y
+    ${screen}=    Evaluate JavaScript    ${None}    () => window.innerHeight
+    Should Be True    ${nav_bottom} <= ${label_top} < ${screen}
+    ...    \#${section_id} label is not visible (label top=${label_top}, menu bar bottom=${nav_bottom}, screen=${screen})
+
+Wait For Scrolling To Stop
+    [Documentation]    Smooth scrolling animates through every position on the way. Checking mid-animation
+    ...                can pass by luck, so wait until the scroll position stays still for 10 frames.
+    ${still}=    Evaluate JavaScript    ${None}
+    ...    async () => {
+    ...        let last = -1, same = 0;
+    ...        const deadline = performance.now() + 5000;
+    ...        while (same < 10 && performance.now() < deadline) {
+    ...            await new Promise(r => requestAnimationFrame(r));
+    ...            same = (window.scrollY === last) ? same + 1 : 0;
+    ...            last = window.scrollY;
+    ...        }
+    ...        return same >= 10;
+    ...    }
+    Should Be True    ${still}    The page kept scrolling for more than 5 seconds
 
 Page Should Not Scroll Sideways
     ${overflow}=    Evaluate JavaScript    ${None}

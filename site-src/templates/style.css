@@ -67,6 +67,7 @@
   @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 
   section.wrap { margin-top: 80px; }
+  section[id] { scroll-margin-top: 80px; }  /* menu links land below the sticky 56px menu bar */
   @media (max-width: 680px) { section.wrap { margin-top: 56px; } header.hero { padding-top: 44px; } }
   h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 0 0 6px; }
   .kicker { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 6px; }

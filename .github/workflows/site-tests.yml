@@ -1,20 +1,21 @@
 name: Site tests
 
-# Robot Framework (Browser library) tests for the portfolio.
-# The site is deployed to GitHub Pages only if every test passes,
-# and the test report is published with it at /tests/report.html.
+# How the site gets published (see docs/HOW-IT-WORKS.md for the full picture):
+#   test         build check + Robot Framework tests on a local copy of this commit
+#   deploy       publish to GitHub Pages, only if every test passed and only from main
+#   verify-live  run the tests again against the real website, to prove the deploy worked
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "30 3 * * *"   # daily: catches links that break on their own
+    - cron: "30 3 * * *"   # daily at 09:00 IST: catches links that break on their own
   workflow_dispatch:
 
+# Least privilege: jobs can only read the repo unless they ask for more (only deploy does).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One publish at a time; a newer run waits instead of cancelling a deploy halfway.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -24,21 +25,7 @@ jobs:
     runs-on: ubuntu-24.04   # pinned: Playwright browsers lag new Ubuntu releases
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: tests/requirements.txt
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install Robot Framework, Browser library and site generator
-        run: |
-          pip install -r tests/requirements.txt
-          rfbrowser init chromium
+      - uses: ./.github/actions/setup-robot
 
       - name: Check index.html matches the Python source
         run: python site-src/build.py --check
@@ -46,10 +33,16 @@ jobs:
       - name: Serve this commit locally
         run: |
           python -m http.server 8000 >/dev/null 2>&1 &
-          sleep 2
+          for i in $(seq 1 30); do curl -sf http://localhost:8000/ >/dev/null && exit 0; sleep 1; done
+          echo "local web server did not start"; exit 1
 
       - name: Run Robot Framework tests
-        run: robot -d results --variable BASE_URL:http://localhost:8000 tests/
+        run: |
+          # On a push, a broken OTHER website (tag: external) is reported as SKIP so it can't block
+          # publishing your own change. The daily run treats it as a real failure and emails you.
+          extra=""
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then extra="--skiponfailure external"; fi
+          robot -d results $extra --variable BASE_URL:http://localhost:8000 tests/
 
       - name: Keep the report (pass or fail)
         if: always()
@@ -61,8 +54,11 @@ jobs:
       - name: Build site with the test report
         run: |
           mkdir -p _site/tests
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'tests' --exclude 'results' --exclude 'cv-src' --exclude '_site' ./ _site/
+          rsync -a --exclude '.*' --exclude 'tests' --exclude 'results' --exclude 'cv-src' \
+                   --exclude 'site-src' --exclude 'docs' --exclude 'README.md' --exclude '_site' ./ _site/
           cp results/report.html results/log.html _site/tests/
+          test -s _site/index.html && test -s _site/tests/report.html
+          echo "Publishing:"; find _site -type f | sort
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -70,10 +66,42 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: ubuntu-24.04   # pinned: Playwright browsers lag new Ubuntu releases
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # prove to Pages that this workflow is allowed to
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-robot
+
+      - name: Run the tests against the live website
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          url="${PAGE_URL%/}"
+          # GitHub's CDN can serve the previous version for a minute or two: retry before failing.
+          for attempt in 1 2 3; do
+            robot -d live --exclude external --variable "BASE_URL:$url" tests/ && exit 0
+            echo "attempt $attempt failed; waiting for the CDN"; sleep 60
+          done
+          exit 1
+
+      - name: Keep the live report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-report-live
+          path: live/
