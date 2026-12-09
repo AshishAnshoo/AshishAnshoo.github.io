@@ -33,6 +33,7 @@ M = [
  ("Web3 CV truncated", "Web3 CV Downloads As A Real PDF", truncate("Ashish_Sharma_CV_Web3.pdf", 1000), "FAIL"),
  ("hero WhatsApp wrong number", "Contact Buttons Point To The Right Person", html_sub('https://wa.me/919815887272', 'https://wa.me/919999999999'), "FAIL"),
  ("contact-section email wrong", "Contact Buttons Point To The Right Person", html_sub('<a class="btn primary" href="mailto:ashisharmanshoo.27@gmail.com">', '<a class="btn primary" href="mailto:someone@else.com">'), "FAIL"),
+ ("contact-section LinkedIn wrong", "Contact Buttons Point To The Right Person", html_sub('<a class="btn" href="https://www.linkedin.com/in/qaengineer-ashish-sharma" target="_blank" rel="noopener">LinkedIn</a>\n      <a class="btn" href="tel:', '<a class="btn" href="https://www.linkedin.com/in/someone-else" target="_blank" rel="noopener">LinkedIn</a>\n      <a class="btn" href="tel:'), "FAIL"),
  ("number always visible", "Call Button Reveals The Number On Hover", html_sub('.btn.call .call-num { display: none; }', ''), "FAIL"),
  ("theme not saved", "Theme Toggle Switches And Remembers The Choice", html_sub("localStorage.setItem('theme', root.dataset.theme);", ''), "FAIL"),
  ("section id renamed", "Menu Links Scroll To Their Sections", html_sub('<section id="skills"', '<section id="skillz"'), "FAIL"),
@@ -49,6 +50,18 @@ M = [
  ("console.error", "Page Has No JavaScript Errors", html_sub('</body>', "<script>console.error('boom')</script></body>"), "FAIL"),
 ]
 
+def wait_until_serving(port, timeout=15):
+    """Poll the local server until it answers (no blind sleep)."""
+    import urllib.request
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            urllib.request.urlopen(f"http://localhost:{port}/", timeout=1).close()
+            return
+        except Exception:
+            time.sleep(0.1)
+    raise RuntimeError(f"local server on port {port} did not start")
+
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
@@ -61,7 +74,7 @@ for i, (name, test, mutate, expect) in enumerate(M):
     if mutate: mutate(d)
     port = free_port()
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port)], cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(0.8)
+    wait_until_serving(port)
     cmd = ROBOT + ["-d", str(d / "_out"), "--variable", f"BASE_URL:http://localhost:{port}", "--console", "none"]
     cmd += ["--test", test] if test else ["--exclude", "external"]
     rc = subprocess.run(cmd + [str(REPO / "tests")]).returncode

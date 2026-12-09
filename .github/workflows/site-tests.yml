@@ -2,8 +2,8 @@ name: Site tests
 
 # How the site gets published (see docs/HOW-IT-WORKS.md for the full picture):
 #   test         build check + Robot Framework tests on a local copy of this commit
-#   deploy       publish to GitHub Pages, only if every test passed and only from main
-#   verify-live  run the tests again against the real website, to prove the deploy worked
+#   deploy       publish to GitHub Pages, only if the tests passed and only from main
+#   verify-live  wait until the live site serves THIS build, then run the tests against it
 on:
   push:
     branches: [main]
@@ -23,8 +23,10 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04   # pinned: Playwright browsers lag new Ubuntu releases
+    outputs:
+      page_sha: ${{ steps.site.outputs.page_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-robot
 
       - name: Check index.html matches the Python source
@@ -38,20 +40,21 @@ jobs:
 
       - name: Run Robot Framework tests
         run: |
-          # On a push, a broken OTHER website (tag: external) is reported as SKIP so it can't block
-          # publishing your own change. The daily run treats it as a real failure and emails you.
+          # Outside a scheduled run, a broken OTHER website (tag: external) is reported as SKIP so it
+          # can't block publishing your own change. The daily run treats it as a failure and emails you.
           extra=""
           if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then extra="--skiponfailure external"; fi
           robot -d results $extra --variable BASE_URL:http://localhost:8000 tests/
 
       - name: Keep the report (pass or fail)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: robot-report
           path: results/
 
       - name: Build site with the test report
+        id: site
         run: |
           mkdir -p _site/tests
           rsync -a --exclude '.*' --exclude 'tests' --exclude 'results' --exclude 'cv-src' \
@@ -59,8 +62,10 @@ jobs:
           cp results/report.html results/log.html _site/tests/
           test -s _site/index.html && test -s _site/tests/report.html
           echo "Publishing:"; find _site -type f | sort
+          # Fingerprint of the page being published, so verify-live can tell new from old.
+          echo "page_sha=$(sha256sum _site/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -78,30 +83,38 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   verify-live:
-    needs: deploy
+    needs: [test, deploy]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Wait until the live site serves this build
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          EXPECTED: ${{ needs.test.outputs.page_sha }}
+        run: |
+          # GitHub's CDN caches pages for up to 10 minutes. Testing before the new page arrives would
+          # test the OLD version and pass by mistake, so wait for this exact build (up to 15 minutes).
+          for i in $(seq 1 90); do
+            live=$(curl -sf "${PAGE_URL%/}/" | sha256sum | cut -d' ' -f1)
+            if [ "$live" = "$EXPECTED" ]; then echo "Live site serves this build (after ~$((i*10-10))s)"; exit 0; fi
+            sleep 10
+          done
+          echo "Live site still serves a different version after 15 minutes"; exit 1
+
       - uses: ./.github/actions/setup-robot
 
       - name: Run the tests against the live website
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
-        run: |
-          url="${PAGE_URL%/}"
-          # GitHub's CDN can serve the previous version for a minute or two: retry before failing.
-          for attempt in 1 2 3; do
-            robot -d live --exclude external --variable "BASE_URL:$url" tests/ && exit 0
-            echo "attempt $attempt failed; waiting for the CDN"; sleep 60
-          done
-          exit 1
+        run: robot -d live --exclude external --variable "BASE_URL:${PAGE_URL%/}" tests/
 
       - name: Keep the live report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: robot-report-live
           path: live/

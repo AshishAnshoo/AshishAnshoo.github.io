@@ -1,6 +1,6 @@
 # How this portfolio works
 
-This website is small, but it is built like a real product. **Python generates the page, Robot Framework tests it, and GitHub Actions publishes it only if every test passes.** This document explains every piece: what it does, how it works, and why it was built that way.
+This website is small, but it is built like a real product. **Python generates the page, Robot Framework tests it, and GitHub Actions publishes it only if every check of the site itself passes.** This document explains every piece: what it does, how it works, and why it was built that way.
 
 **Contents**
 1. [The 30-second version](#1-the-30-second-version)
@@ -19,7 +19,7 @@ This website is small, but it is built like a real product. **Python generates t
 
 ## 1. The 30-second version
 
-> "My portfolio is a static website on GitHub Pages. The text lives in a YAML file. A Python script uses a Jinja2 template to turn it into the HTML page. A Robot Framework suite using the Browser library (Playwright) runs 13 end-to-end tests on it: CV downloads, contact links, dark mode, phone layout, broken links, JavaScript errors and more. A custom Python library checks the links. GitHub Actions runs everything on every push and once a day. The site is published only if all tests pass, then the tests run again against the live site to prove the deploy worked. To prove the tests themselves are trustworthy, I mutation-test them: I break the site on purpose in 20 different ways and check that the right test fails each time."
+> "My portfolio is a static website on GitHub Pages. The text lives in a YAML file. A Python script uses a Jinja2 template to turn it into the HTML page. A Robot Framework suite using the Browser library (Playwright) runs 13 end-to-end tests on it: CV downloads, contact links, dark mode, phone layout, broken links, JavaScript errors and more. A custom Python library checks the links. GitHub Actions runs everything on every push and once a day. The site is published only if every check of the site itself passes. Then, once the live site serves the new version, the tests run again against it to prove the deploy worked. To prove the tests themselves are trustworthy, I mutation-test them: I break the site on purpose in 21 different ways and check that the right test fails each time."
 
 ---
 
@@ -32,9 +32,9 @@ flowchart LR
     C --> D{{"GitHub Actions"}}
     E["Every day 09:00 IST"] --> D
     D --> T["Job 1: test<br/>build check + 13 Robot tests<br/>on a local copy"]
-    T -- "all passed" --> P["Job 2: deploy<br/>publish to GitHub Pages"]
+    T -- "all own-site checks passed" --> P["Job 2: deploy<br/>publish to GitHub Pages"]
     T -- "any failed" --> X["Nothing is published.<br/>The old site stays live.<br/>GitHub emails you."]
-    P --> V["Job 3: verify-live<br/>same tests against<br/>ashishanshoo.github.io"]
+    P --> V["Job 3: verify-live<br/>waits for the new version,<br/>then 12 tests against<br/>ashishanshoo.github.io"]
 ```
 
 Three ideas carry the whole design:
@@ -180,7 +180,7 @@ This follows the usual layering: **test cases** say *what* is checked, **resourc
 | 1 | Home Page Shows Name, Role And Photo | Title, role text, availability pill; JS checks that the photo actually decoded (`naturalWidth > 0`) | Wrong heading, missing photo |
 | 2 | General CV Downloads As A Real PDF | Clicks the button and catches the download: right file name, size > 50 KB, first bytes are `%PDF-` | Missing CV, or an HTML error page served as "CV.pdf" |
 | 3 | Web3 CV Downloads As A Real PDF | Same for the second CV | Truncated or corrupt PDF |
-| 4 | Contact Buttons Point To The Right Person | Exact `mailto:`, `tel:`, `wa.me`, LinkedIn links, in the hero AND the Contact section | A typo in the phone number or email |
+| 4 | Contact Buttons Point To The Right Person | Exact `mailto:`, `tel:`, `wa.me` and LinkedIn links, in the hero AND the Contact section | A typo in the phone number or email |
 | 5 | Call Button Reveals The Number On Hover | Number hidden → hover → visible with the exact text | Broken hover CSS |
 | 6 | Theme Toggle Switches And Remembers The Choice | Forces light mode, clicks the toggle → dark, reloads → still dark | Dark mode not saved |
 | 7 | Menu Links Scroll To Their Sections | Clicks each menu link, **waits until scrolling stops**, checks the section label sits below the sticky menu bar | Headings hidden under the menu bar |
@@ -235,7 +235,9 @@ What it does for each URL:
 Publishes `_site` to GitHub Pages. Only this job holds the `pages: write` permission. The test job, which runs downloaded code and visits outside websites, can only read the repo (**least privilege**).
 
 **Job 3: `verify-live`** (runs after deploy)
-Runs the tests again against the real **https://ashishanshoo.github.io**. This proves the deploy actually worked: the right files are online and nothing is a 404. GitHub's CDN can serve the old version for a minute, so it retries up to 3 times, 60 seconds apart.
+Runs the tests again against the real **https://ashishanshoo.github.io** (all 12 that don't depend on other websites). This proves the deploy actually worked: the right files are online and nothing is a 404.
+
+There is a trap here. GitHub's CDN may keep serving the **previous** version for up to 10 minutes (`cache-control: max-age=600`). Testing too early would test the old page, which passes, so the job would go green without checking the new version at all. To avoid that, the test job records a **fingerprint** (SHA-256 hash) of the exact `index.html` it published. verify-live downloads the live page every 10 seconds and starts testing only when its fingerprint matches (giving up after 15 minutes).
 
 ### Why test a local copy first, then the live site?
 - Testing **before** publishing means a broken version never goes live. The local copy is exactly what is about to be published.
@@ -246,15 +248,17 @@ Other websites are outside your control. If GitHub had a hiccup while you fixed 
 
 | Run | A broken *external* link | A broken *own* file or feature |
 |---|---|---|
-| On push | Reported as **SKIP** (`--skiponfailure external`); the site still publishes | **FAIL**, nothing is published |
+| On push or manual run | Reported as **SKIP** (`--skiponfailure external`); the site still publishes | **FAIL**, nothing is published |
 | Daily 09:00 IST | **FAIL**, and GitHub emails you | **FAIL** |
 
 This is how the 3 private Pera repositories were caught: their links started returning 404.
 
 ### Other reliability choices
-- **Pinned versions** (`requirements.txt`, `ubuntu-24.04`): a run today and a run in 6 months use the same tools. We pinned Ubuntu after `ubuntu-latest` moved to 26.04, which Playwright's Chromium doesn't support yet.
+- **Pinned versions**: Robot Framework, the Browser library, Jinja2 and PyYAML have exact versions in `requirements.txt`, and the runner is pinned to `ubuntu-24.04`. Node (22 LTS) and the GitHub actions (`@v7` etc.) are pinned to a *major* version, so they get security fixes but no breaking changes. A few of the Browser library's own dependencies follow version ranges. We pinned Ubuntu after `ubuntu-latest` moved to 26.04, which Playwright's Chromium doesn't support yet.
 - **`concurrency: pages`**: two runs never publish at the same time. A newer run waits; it doesn't cancel a deploy halfway.
-- **Report published with the site**: https://ashishanshoo.github.io/tests/report.html always shows the latest result.
+- **Report published with the site**: https://ashishanshoo.github.io/tests/report.html shows the report of the run that produced the version you're looking at. A failed run publishes nothing (that's the point), so its report is under the run in the **Actions** tab instead.
+- **Public badge = push runs** (`badge.svg?event=push`): the badge on the site shows whether your latest *change* passed. A daily run that fails because another website is briefly down emails you but doesn't turn your public badge red.
+- **Known GitHub limit**: on a repository with no commits for 60 days, GitHub pauses scheduled (daily) runs. It emails a warning first, and any push (or re-enabling the workflow in the **Actions** tab) turns them back on.
 
 ---
 
@@ -266,13 +270,14 @@ A test that can never fail is worse than no test, because it gives false confide
 
 | Mutation (what we broke) | Test that must catch it | Expected |
 |---|---|---|
-| *(nothing: control run)* | all tests | PASS |
+| *(nothing: control run)* | all 12 non-external tests | PASS |
 | Role text changed | Home Page | FAIL ✅ |
 | Profile photo deleted | Home Page | FAIL ✅ |
 | CV replaced by an HTML file | General CV | FAIL ✅ |
 | Web3 CV cut to 1 KB | Web3 CV | FAIL ✅ |
 | WhatsApp number changed | Contact Buttons | FAIL ✅ |
 | Contact-section email changed | Contact Buttons | FAIL ✅ |
+| Contact-section LinkedIn changed | Contact Buttons | FAIL ✅ |
 | Phone number always visible | Call Button Hover | FAIL ✅ |
 | Theme choice not saved | Theme Toggle | FAIL ✅ |
 | Section id renamed | Menu Links | FAIL ✅ |
@@ -288,13 +293,13 @@ A test that can never fail is worse than no test, because it gives false confide
 | A stylesheet that 404s | JavaScript Errors | FAIL ✅ |
 | A `console.error` | JavaScript Errors | FAIL ✅ |
 
-Result: **21 of 21 behave as expected**, and the clean suite passed 5 runs in a row (no flakiness). Mutation testing found two real false passes along the way (section 8).
+Result: **22 of 22 behave as expected** (1 control run + 21 mutations), and the clean suite passed 5 runs in a row (no flakiness). Mutation testing found two real false passes along the way (section 8).
 
 ---
 
 ## 8. Real bugs found while building this
 
-These make good interview stories, because each one is a real lesson in test design.
+These make good interview stories, because each one is a real lesson in test design. Several were found by mutation testing or by independent code review, not by the tests passing.
 
 1. **Dead links on the live site.** The first test run found that the 3 Pera Wallet test repositories had been made private, so every visitor clicking them got a 404. *Fix:* those cards now say "private · walkthrough on request", and a public card points to this suite. *Lesson:* external links rot silently, so check them on a schedule.
 
@@ -308,6 +313,8 @@ These make good interview stories, because each one is a real lesson in test des
 
 6. **CI broke when GitHub updated its machines.** `ubuntu-latest` became Ubuntu 26.04, which Playwright's Chromium doesn't support. *Fix:* pinned `ubuntu-24.04`. *Lesson:* "latest" is a moving target, so pin your environments.
 
+7. **The post-deploy check could pass without checking anything new.** A senior review spotted that verify-live tested the live site right after deploying. GitHub's CDN can serve the *previous* version for up to 10 minutes, so the tests could pass against the old page. *Fix:* fingerprint the published page and wait until the live site serves that exact fingerprint before testing. *Lesson:* a green check only means something if you know *what* it checked.
+
 ---
 
 ## 9. Design decisions and trade-offs
@@ -319,7 +326,7 @@ A one-page portfolio has no database, logins or forms. A static page is the fast
 Playwright auto-waits, which means less flakiness. It also has built-in assertions, isolated contexts, download handling, media emulation and access to console logs and page errors. Robot Framework keeps the tests readable for non-programmers.
 
 **Why test before deploy *and* after?**
-Before: a broken version never goes live. After: it proves the publish step really worked.
+Before: a broken version never goes live. After: it proves the publish step really worked, and it waits for the new version first, so it can't pass by testing the old one.
 
 **Why can external links not block a push?**
 You can't control other websites. Your own change shouldn't wait for GitHub or LinkedIn to recover. The daily run still fails loudly, so nothing goes unnoticed.

@@ -1,6 +1,6 @@
 # Robot Framework tests for the website
 
-These **13 end-to-end tests** open the website in a real Chromium browser (Robot Framework + Browser library / Playwright) and check it the way a visitor or recruiter would use it. GitHub Actions runs them on every change and every day, and **the site is only published if all of them pass**.
+These **13 end-to-end tests** open the website in a real Chromium browser (Robot Framework + Browser library / Playwright) and check it the way a visitor or recruiter would use it. GitHub Actions runs them on every change and every day, and **the site is only published if every check of the site itself passes**. (A broken *other* website, such as GitHub or LinkedIn being down, is reported but cannot block publishing.)
 
 Latest results: **[test report](https://ashishanshoo.github.io/tests/report.html)** · [all CI runs](https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml)
 
@@ -9,7 +9,7 @@ Latest results: **[test report](https://ashishanshoo.github.io/tests/report.html
 | [`portfolio.robot`](portfolio.robot) | **The 13 test cases**. Start here; they read almost like English. |
 | [`resources/portfolio.resource`](resources/portfolio.resource) | Reusable keywords, locators and test data (like page objects) |
 | [`libraries/LinkChecker.py`](libraries/LinkChecker.py) | Custom Python keyword library that checks links (with retries) |
-| [`mutation_check.py`](mutation_check.py) | Breaks the site on purpose in 20 ways to prove each test really fails |
+| [`mutation_check.py`](mutation_check.py) | Breaks the site on purpose in 21 ways to prove each test really fails |
 | [`requirements.txt`](requirements.txt) | Exact tool versions |
 
 ## What a test looks like

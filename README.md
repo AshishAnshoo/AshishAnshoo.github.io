@@ -1,6 +1,6 @@
 # ashishanshoo.github.io
 
-[![Site tests](https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml/badge.svg)](https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml)
+[![Site tests](https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml/badge.svg?event=push)](https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml)
 
 Portfolio of Ashish Sharma, Senior QA Engineer (SDET). Live at **https://ashishanshoo.github.io**.
 
@@ -20,7 +20,7 @@ python3 site-src/build.py --check    # fail if index.html is out of date (CI run
 pip install -r tests/requirements.txt && rfbrowser init chromium
 python3 -m http.server 8000 &        # serve the site locally
 robot -d results --variable BASE_URL:http://localhost:8000 tests/
-python3 tests/mutation_check.py      # prove every test can fail (break the site 20 ways)
+python3 tests/mutation_check.py      # prove every test can fail (break the site 21 ways)
 ```
 
 The latest test report is published at https://ashishanshoo.github.io/tests/report.html.

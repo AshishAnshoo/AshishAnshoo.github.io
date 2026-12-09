@@ -49,7 +49,7 @@ git commit -am "Update" && git push   # 3. GitHub tests it and publishes it if a
 
 - **Forgot to rebuild?** CI runs `build.py --check` and blocks publishing if `index.html` doesn't match the YAML.
 - **Typo in a field name?** The build stops and names the field, instead of leaving a blank on the page.
-- **YAML mistake that empties a value?** The build stops and says which line.
+- **YAML mistake that empties a value?** The build stops and names the field, e.g. `content.stats[2]`.
 - **Special characters** like `&` or `<` in the text are escaped automatically, so they can't break the page.
 
 The tests that check the generated page are in [`../tests`](../tests). For the full explanation, see [`docs/HOW-IT-WORKS.md`](../docs/HOW-IT-WORKS.md).

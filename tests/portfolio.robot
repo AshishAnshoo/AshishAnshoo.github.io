@@ -1,8 +1,8 @@
 *** Settings ***
 Documentation       End-to-end checks for https://ashishanshoo.github.io.
 ...                 GitHub Actions runs them on every push and once a day against a local copy of the
-...                 commit (the site only deploys if they pass), then re-runs the smoke tests against
-...                 the live site after deploying. Tags: smoke = core checks, external = depends on
+...                 commit (the site only deploys if they pass), then re-runs every non-external test against
+...                 the live site once it serves the new build. Tags: smoke = core checks, external = depends on
 ...                 other websites (cannot block a deploy on push; fails the daily run).
 Resource            resources/portfolio.resource
 Suite Setup         Start Browser
@@ -37,6 +37,7 @@ Contact Buttons Point To The Right Person
     Get Element Count    css=#contact a[href="tel:+${PHONE_DIGITS}"]    ==    1
     Get Element Count    css=#contact a[href="https://wa.me/${PHONE_DIGITS}"]    ==    1
     Get Element Count    css=#contact a[href="mailto:${EMAIL}"]    ==    1
+    Get Element Count    css=#contact a[href="${LINKEDIN_URL}"]    ==    1
 
 Call Button Reveals The Number On Hover
     [Tags]    contact

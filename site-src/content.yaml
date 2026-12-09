@@ -108,7 +108,7 @@ code:
       text: >-
         {test_count} end-to-end checks with the Browser library (Playwright) and a custom Python keyword library:
         CV downloads, contact links, dark mode, phone layout, broken links and images. They run in GitHub Actions on
-        every change and every day, and the site only goes live if they all pass.
+        every change and every day, and the site only goes live if every check of the site itself passes.
       path: tests
       badge: true
       result: View the tests on GitHub →

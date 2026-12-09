@@ -26,7 +26,7 @@
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
   .brand { font-family: var(--serif); font-size: 19px; text-decoration: none; }
   .links { display: flex; gap: 20px; align-items: center; font-size: 14px; }
-  .links a { text-decoration: none; color: var(--muted); }
+  .links a { text-decoration: none; color: var(--muted); padding: 12px 0; }  /* ~46px tall tap area on phones */
   .links a:hover { color: var(--ink); }
   .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
                width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
