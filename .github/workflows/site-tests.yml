@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright browsers lag new Ubuntu releases
     steps:
       - uses: actions/checkout@v4
 
@@ -67,7 +67,7 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright browsers lag new Ubuntu releases
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
