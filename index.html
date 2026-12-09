@@ -102,6 +102,10 @@
   a.card.repo:hover { transform: translateY(-2px); border-color: var(--accent); }
   a.card.repo h3 { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; }
   a.card.repo .result { color: var(--accent); font-weight: 600; }
+  a.card.repo.featured { margin-bottom: 10px; }
+  .card .badges { margin: 10px 0 4px; }
+  .card .result.muted { color: var(--muted, #888); font-weight: 500; font-size: 13px; }
+  .report-link { margin: 0 0 22px; font-size: 14px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
@@ -243,28 +247,36 @@
 </section>
 
 <section id="code" class="wrap">
-  <div class="kicker">Public code</div>
+  <div class="kicker">Code</div>
   <h2>Code you can read</h2>
-  <p class="sub">The three test-automation repositories I built for Pera Wallet are public on GitHub. I wrote about 95% of the 1,000+ commits.</p>
+  <p class="sub">My Pera Wallet test repositories are private to the company. This site has its own public test suite, written the same way.</p>
+  <a class="card repo featured" href="https://github.com/AshishAnshoo/AshishAnshoo.github.io/tree/main/tests" target="_blank" rel="noopener">
+    <div class="tag">Public · this website</div>
+    <h3>Robot Framework tests for this portfolio</h3>
+    <p>13 end-to-end checks with the Browser library (Playwright) and a custom Python keyword library: CV downloads, contact links, dark mode, phone layout, broken links and images. They run in GitHub Actions on every change and every day, and the site only goes live if they all pass.</p>
+    <p class="badges"><img src="https://github.com/AshishAnshoo/AshishAnshoo.github.io/actions/workflows/site-tests.yml/badge.svg" alt="Site tests status" height="20"></p>
+    <div class="result">View the code on GitHub →</div>
+  </a>
+  <p class="report-link"><a href="tests/report.html" target="_blank" rel="noopener">Open the latest test report →</a></p>
   <div class="cards">
-    <a class="card repo" href="https://github.com/perawallet/pera-android-tests" target="_blank" rel="noopener">
-      <div class="tag">Android</div>
+    <div class="card">
+      <div class="tag">Android · private</div>
       <h3>pera-android-tests</h3>
       <p>Robot Framework + Appium (UiAutomator2) on BrowserStack real devices. 39 suites, 294 cases, release smoke gate in CI.</p>
-      <div class="result">View on GitHub →</div>
-    </a>
-    <a class="card repo" href="https://github.com/perawallet/pera-ios-tests" target="_blank" rel="noopener">
-      <div class="tag">iOS</div>
+      <div class="result muted">Pera Wallet repository · walkthrough on request</div>
+    </div>
+    <div class="card">
+      <div class="tag">iOS · private</div>
       <h3>pera-ios-tests</h3>
       <p>Robot Framework + Appium (XCUITest) on BrowserStack real devices. 35 suites, 283 cases, kept at feature parity with Android.</p>
-      <div class="result">View on GitHub →</div>
-    </a>
-    <a class="card repo" href="https://github.com/perawallet/pera-extension-tests" target="_blank" rel="noopener">
-      <div class="tag">Browser extension</div>
+      <div class="result muted">Pera Wallet repository · walkthrough on request</div>
+    </div>
+    <div class="card">
+      <div class="tag">Browser extension · private</div>
       <h3>pera-extension-tests</h3>
       <p>Robot Framework Browser library (Playwright) for the Chrome MV3 wallet extension, with a pytest layer for service-worker flows.</p>
-      <div class="result">View on GitHub →</div>
-    </a>
+      <div class="result muted">Pera Wallet repository · walkthrough on request</div>
+    </div>
   </div>
 </section>
 
