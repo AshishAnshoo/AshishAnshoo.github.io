@@ -1,0 +1,219 @@
+# Everything written on the website lives in this file.
+# Change text here, then run:  python3 site-src/build.py
+# **double stars** make text bold. Everything else is plain text (no HTML needed).
+
+site:
+  url: https://ashishanshoo.github.io/
+  title: Ashish Sharma · Senior QA Engineer (SDET) · Manual & Automation
+  description: >-
+    Ashish Sharma — Senior QA Engineer (SDET) with 6+ years of manual and automation testing across mobile,
+    web and API. Crypto wallets and Web3, consumer and gaming apps. Robot Framework, Appium, Playwright,
+    BrowserStack, CI/CD.
+  og_title: Ashish Sharma · Senior QA Engineer (SDET)
+  og_description: >-
+    Manual and automation testing for mobile, web and Web3, most recently a crypto wallet across iOS,
+    Android and the browser.
+  og_image: og-image-v3.png
+  og_image_alt: Ashish Sharma, Senior QA Automation Engineer (SDET)
+  repo: AshishAnshoo/AshishAnshoo.github.io
+
+person:
+  name: Ashish Sharma
+  photo: photo.jpg
+  availability: Available from 1 January 2027 · Remote or relocation
+  role: Senior QA Engineer (SDET) · Manual & Automation · Mobile, Web & Web3
+  lede: >-
+    I make software **safe to ship**, from consumer and gaming apps to **crypto wallets**.
+    For 6+ years I've tested mobile, web and API products both hands-on and with automation. Most recently I built the
+    end-to-end automation for a crypto wallet across iOS, Android and the browser, and wired it into CI as a release gate.
+  meta: Chandigarh, India · ISTQB CTFL certified · 6+ years in software quality
+
+contact:
+  email: ashisharmanshoo.27@gmail.com
+  phone: +91 98158 87272
+  linkedin: https://www.linkedin.com/in/qaengineer-ashish-sharma
+  cv: Ashish_Sharma_CV.pdf
+  cv_web3: Ashish_Sharma_CV_Web3.pdf
+  heading: Let's talk
+  text: >-
+    Hiring for QA automation, SDET or Web3 quality roles? I'm available from
+    1 January 2027, remote or open to relocation.
+
+nav:
+  - { id: work, label: Highlights }
+  - { id: code, label: Code }
+  - { id: experience, label: Experience }
+  - { id: skills, label: Skills }
+
+stats:
+  - { n: "6+", l: years in software quality }
+  - { n: "3", l: "automation repos built from scratch: iOS, Android, browser extension" }
+  - { n: "630+", l: "automated test cases across Android, iOS and the browser extension" }
+  - { n: "37%", l: faster regression runs after removing wasted test overhead }
+
+highlights:
+  heading: What I've built
+  sub: "Most recently: Pera Wallet, a non-custodial Algorand + Ethereum crypto wallet used across iOS, Android and the browser."
+  cards:
+    - tag: Release quality
+      title: Test suites as the release gate
+      text: >-
+        The mobile suites run as the smoke gate in Bitrise CI for every staging build. I added GitHub Actions
+        gates (lint, value-assertion and tap-safety checks, and an on-chain send-address guard) that block risky test code before merge.
+      result: Every staging build is checked before it reaches people.
+    - tag: Speed
+      title: Faster, quieter regression
+      text: >-
+        I moved device runs from 1 to 5 parallel BrowserStack sessions and removed on-failure screenshot overhead.
+        I also traced a 43-failure CI run to a single keycode bug and fixed it across 20 call sites.
+      result: 37% of runtime removed; flaky noise turned into trusted signal.
+    - tag: Root cause
+      title: Finding release blockers
+      text: >-
+        I traced blockers from device logs and crash traces down to the native layer: an R8 startup crash,
+        a React Native Fabric view crash (fix verified with A/B builds) and an iOS keychain failure after re-signing,
+        which I fixed with a reusable IPA patch script.
+      result: Blockers diagnosed with evidence, not guesses.
+  career_heading: Across my career
+  career:
+    - tag: Manual testing
+      title: Hands-on testing that finds real bugs
+      text: >-
+        Test planning, test case design, exploratory, functional, regression and release testing for iOS, Android
+        and web products, from consumer and gaming apps to Web3 platforms. 7 products tested across two companies before Pera.
+        Clear, reproducible defect reports in Jira.
+      result: Automation decides what to repeat; manual testing finds what nobody scripted.
+    - tag: Web, API & performance
+      title: Beyond the UI
+      text: >-
+        Web automation with Selenium WebDriver + Python/pytest and Katalon Studio, API testing with Postman and Swagger,
+        and load, stress and performance testing with JMeter.
+      result: Quality checked at every layer, not just the screen.
+    - tag: Leadership
+      title: Leading QA and supporting users
+      text: >-
+        Led a QA team of 4 for iOS and Android apps in Agile sprints, owned build validation through Xcode and TestFlight, and
+        mentored new testers. Earlier, I reproduced and triaged production issues for customer web and mobile portals.
+      result: I think like the user, the developer and the release manager.
+
+code:
+  heading: Code you can read
+  sub: >-
+    My Pera Wallet test repositories are private to the company. This site is built and tested in the open:
+    a Python generator writes the page and a Robot Framework suite checks it.
+  public:
+    - tag: Public · this website
+      title: Robot Framework tests for this portfolio
+      # {test_count} is filled in by build.py from tests/portfolio.robot, so it never goes stale.
+      text: >-
+        {test_count} end-to-end checks with the Browser library (Playwright) and a custom Python keyword library:
+        CV downloads, contact links, dark mode, phone layout, broken links and images. They run in GitHub Actions on
+        every change and every day, and the site only goes live if they all pass.
+      path: tests
+      badge: true
+      result: View the tests on GitHub →
+    - tag: Public · this website
+      title: Python site generator
+      text: >-
+        This page is generated by a small Python build script: the text lives in a YAML file, a Jinja2 template
+        lays it out, and CI checks that the published page matches the source.
+      path: site-src
+      result: View the generator on GitHub →
+  report_link: Open the latest test report →
+  private_note: Pera Wallet repository · walkthrough on request
+  private:
+    - tag: Android · private
+      title: pera-android-tests
+      text: Robot Framework + Appium (UiAutomator2) on BrowserStack real devices. 39 suites, 294 cases, release smoke gate in CI.
+    - tag: iOS · private
+      title: pera-ios-tests
+      text: Robot Framework + Appium (XCUITest) on BrowserStack real devices. 35 suites, 283 cases, kept at feature parity with Android.
+    - tag: Browser extension · private
+      title: pera-extension-tests
+      text: Robot Framework Browser library (Playwright) for the Chrome MV3 wallet extension, with a pytest layer for service-worker flows.
+
+experience:
+  heading: Where I've worked
+  sub: From support engineering to leading QA and owning automation end to end.
+  jobs:
+    - title: Software QA Automation Engineer
+      company: Pera Wallet, Algorand Foundation
+      when: May 2025 – Dec 2026 · Remote (contract)
+      current: true
+      context: "Non-custodial Algorand + Ethereum crypto wallet: React Native on iOS and Android, plus a browser extension"
+      points:
+        - >-
+          Designed and built three automation repositories from scratch (iOS, Android and the browser extension) and owned
+          the full E2E program: 240+ cross-platform cases in the app monorepo, plus two device-test repos at feature parity
+          (Android 294 cases, iOS 283) and the extension suite (60+).
+        - Built the browser-extension wallet suite with Robot Framework Browser library (Playwright), mirroring the core mobile wallet flows.
+        - >-
+          Automated the critical money paths: onboarding and account recovery, Send/Receive, Swap, Staking, WalletConnect dApp
+          sessions, Multisig, Onramp, Cloud Backup, Ethereum multichain and the debit-card module.
+        - Contributed testIDs to the React Native app through PRs, and worked with a distributed European team in Agile release cycles.
+    - title: Senior Software Engineer – Test
+      company: Antier Solutions
+      when: Jul 2022 – Apr 2025 · Mohali
+      context: Blockchain / Web3 product development company
+      points:
+        - Tested Web3 products end to end, including a crypto exchange, crypto wallets and an NFT marketplace, on web, iOS and Android, as part of a QA team of 9+.
+        - "Manual testing: wrote test plans and test cases, ran functional, regression and release testing, and logged and verified defects in Jira."
+        - Built UI automation with Selenium WebDriver + Python/pytest and Katalon Studio, and mobile automation with Appium on BrowserStack.
+        - Ran API testing with Postman and Swagger, plus performance, load and stress testing with JMeter.
+    - title: Software QA Engineer (QA Lead)
+      company: Innow8 Apps
+      when: Aug 2021 – Mar 2022 · Mohali
+      points:
+        - "**Led a QA team of 4** testing iOS and Android consumer and gaming apps in Agile sprints."
+        - Wrote test cases and ran test cycles (exploratory, functional, regression and retesting), and tracked defects through to closure.
+        - Managed build validation through Xcode and TestFlight, and trained and mentored new QA team members.
+    - title: Portal Support Engineer (Web & Mobile Apps)
+      company: Pozitive Energy
+      when: Sep 2019 – Sep 2020 · Chandigarh / Ahmedabad
+      points:
+        - Supported and tested customer-facing web and mobile portals, and reproduced, triaged and troubleshot production issues with engineering.
+    - title: Engineering internships
+      when: 2013 – 2015
+      context: Software testing intern (Delhi, 2015) · All India Radio, Prasar Bharati (Shimla, 2013)
+
+skills:
+  heading: Skills
+  sub: How I test and the tools I use, grouped by what they're for.
+  groups:
+    - name: Manual & functional testing
+      items: [Test planning, Test case design, Exploratory testing, Functional & regression, Smoke & sanity, Release validation, Cross-device testing, Defect reporting & triage]
+    - name: Mobile automation
+      items: [Appium, Robot Framework, AppiumLibrary, BrowserStack, iOS & Android real devices, Xcode, TestFlight]
+    - name: Web & extension automation
+      items: [Playwright, RF Browser library, Selenium WebDriver, pytest, Katalon Studio]
+    - name: API & performance
+      items: [Postman, Swagger / REST, JMeter, Load & stress testing]
+    - name: CI/CD & tooling
+      items: [Bitrise, GitHub Actions, Git / GitHub, Jira, Qase, Pre-commit quality gates]
+    - name: Languages
+      items: [Python, Robot Framework, Bash, Jinja2 / YAML, Reads TypeScript / React Native]
+    - name: Web3 & crypto
+      items: [Algorand, Ethereum / EVM, WalletConnect, DeFi swaps, Staking, Multisig, Onramp]
+    - name: Products I've tested
+      items: [Crypto wallets & Web3, Browser extensions, Consumer mobile apps, Gaming apps, Customer web portals]
+
+certifications:
+  - ISTQB Certified Tester – Foundation Level (CTFL), 2025
+  - Lean Six Sigma White Belt – CSSC, 2024
+
+education:
+  degree: B.Tech, Electrical, Electronics & Communication Engineering
+  detail: Sri Sukhmani Institute of Engineering & Technology, Dera Bassi (Punjab Technical University) · First Division · 2019
+
+beyond:
+  heading: Off the keyboard
+  sub: >-
+    When I'm not breaking wallets before users can, I'm usually on a mountain road in the Himalayas.
+    Long drives at high altitude teach the same thing good testing does: plan for the worst, check everything,
+    and stay calm when it goes sideways.
+  photos:
+    - { src: img/hikkim.jpg, alt: "Ashish next to a pickup truck at Hikkim, Spiti", w: 900, h: 1126, caption: "Hikkim, Spiti · the world's highest post office" }
+    - { src: img/spiti.jpg, alt: Ashish resting on a bench with snow-dusted mountains behind, w: 900, h: 1126, caption: "Spiti Valley, Himachal Pradesh" }
+    - { src: img/himalaya.jpg, alt: Ashish on a balcony with snow peaks and prayer flags behind, w: 900, h: 1125, caption: "Snow peaks and prayer flags, Himachal" }
+
+footer: Generated with Python + Jinja2 · tested with Robot Framework · hosted free on GitHub Pages

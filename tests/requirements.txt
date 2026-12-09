@@ -1,2 +1,4 @@
 robotframework==7.3.2
 robotframework-browser==19.9.0
+Jinja2==3.1.6
+PyYAML==6.0.2

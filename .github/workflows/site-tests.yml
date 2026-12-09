@@ -35,10 +35,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Robot Framework + Browser library
+      - name: Install Robot Framework, Browser library and site generator
         run: |
           pip install -r tests/requirements.txt
           rfbrowser init chromium
+
+      - name: Check index.html matches the Python source
+        run: python site-src/build.py --check
 
       - name: Serve this commit locally
         run: |
