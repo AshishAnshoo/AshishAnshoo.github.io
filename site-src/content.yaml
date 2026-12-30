@@ -20,7 +20,7 @@ site:
 person:
   name: Ashish Sharma
   photo: photo.jpg
-  availability: Available from 1 January 2027 · Remote or relocation
+  availability: Available now · Remote or relocation
   role: Senior QA Engineer (SDET) · Manual & Automation · Mobile, Web & Web3
   lede: >-
     I make software **safe to ship**, from consumer and gaming apps to **crypto wallets**.
@@ -36,8 +36,8 @@ contact:
   cv_web3: Ashish_Sharma_CV_Web3.pdf
   heading: Let's talk
   text: >-
-    Hiring for QA automation, SDET or Web3 quality roles? I'm available from
-    1 January 2027, remote or open to relocation.
+    Hiring for QA, manual or automation testing, SDET or Web3 quality roles?
+    I'm available now, remote or open to relocation.
 
 nav:
   - { id: work, label: Highlights }
@@ -139,7 +139,6 @@ experience:
     - title: Software QA Automation Engineer
       company: Pera Wallet, Algorand Foundation
       when: May 2025 – Dec 2026 · Remote (contract)
-      current: true
       context: "Non-custodial Algorand + Ethereum crypto wallet: React Native on iOS and Android, plus a browser extension"
       points:
         - >-

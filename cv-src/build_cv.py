@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Builds both CV versions (general SDET + Web3) as HTML, then prints them to PDF with headless Brave.
+"""Builds the CV versions as HTML, then prints them to PDF with headless Brave.
 
 Edit the content below, then run:  python3 cv-src/build_cv.py
 Outputs (in the portfolio folder):
-  Ashish_Sharma_CV.pdf        general version (manual + automation, SDET) — used on the website
-  Ashish_Sharma_CV_Web3.pdf   Web3 / crypto-wallet version
+  Ashish_Sharma_CV.pdf            general version (manual + automation, SDET) — used on the website
+  Ashish_Sharma_CV_Web3.pdf       Web3 / crypto-wallet version — used on the website
+  Ashish_Sharma_CV_Manual_QA.pdf  manual-testing version, for Manual QA / Senior QA (Manual) roles —
+                                  NOT linked on the website; send it directly when applying
 """
 import html, os, subprocess
 
@@ -21,13 +23,7 @@ CONTACT = (
     '<a href="https://www.linkedin.com/in/qaengineer-ashish-sharma">linkedin.com/in/qaengineer-ashish-sharma</a> · '
     'Portfolio: <a href="https://ashishanshoo.github.io">ashishanshoo.github.io</a>'
 )
-AVAIL = "Available from 1 January 2027 · no notice period"
-
-PUBLIC_CODE = (
-    'Public code: <a href="{r}pera-android-tests">pera-android-tests</a> · '
-    '<a href="{r}pera-ios-tests">pera-ios-tests</a> · '
-    '<a href="{r}pera-extension-tests">pera-extension-tests</a> (github.com/perawallet)'
-).format(r=REPO)
+AVAIL = "Available immediately · no notice period"
 
 VARIANTS = {
     "general": {
@@ -102,6 +98,48 @@ VARIANTS = {
             ("Languages", "Python (primary), Robot Framework, Bash; can read TypeScript / React Native code"),
         ],
     },
+    "manual": {
+        "file": "Ashish_Sharma_CV_Manual_QA",
+        "doc_title": "Ashish Sharma — CV (Senior QA Engineer, Manual Testing)",
+        "title": "Senior QA Engineer · Manual Testing · Mobile, Web &amp; API",
+        "summary": (
+            "Senior QA engineer with 6+ years of hands-on testing of mobile, web and API products: test planning, "
+            "test case design, exploratory, functional, regression and release testing. I have tested 7 products "
+            "across two companies — from consumer and gaming apps to a crypto exchange, wallets and an NFT "
+            "marketplace — and led a QA team of 4. Most recently I was the QA engineer for Pera Wallet, a crypto "
+            "wallet on iOS, Android and the browser, testing its releases and automating the regression suite with "
+            "Robot Framework. ISTQB-certified; used to working remotely with European teams."
+        ),
+        "pera": [
+            "Tested release candidates on iOS, Android and the browser extension, with the focus on the flows "
+            "where real money moves: onboarding and account recovery, send/receive, swap, staking, WalletConnect, "
+            "multisig, onramp, cloud backup and Ethereum multichain.",
+            "<b>Designed 600+ test cases</b> across Android, iOS and the browser extension, covering happy paths, "
+            "edge cases and negative scenarios for the critical user journeys.",
+            "Found and reported <b>release-blocking bugs</b> with clear reproduction steps, device logs and crash "
+            "traces, and verified the fixes on new builds before release.",
+            "Wrote a manual QA guide for release testing, and tracked defects through to closure in Jira and Linear.",
+            "Automated the regression suite with <b>Robot Framework</b> on real devices (BrowserStack), so every "
+            "staging build is checked before release.",
+            "Worked in Agile release cycles with developers and product in a distributed European team.",
+        ],
+        "antier": [
+            "Tested Web3 products end to end — including a crypto exchange, crypto wallets and an NFT marketplace — "
+            "on web, iOS and Android, as part of a QA team of 9+.",
+            "Wrote test plans and test cases, and ran functional, regression and release testing.",
+            "Logged and verified defects in Jira.",
+            "API testing with Postman and Swagger; load, stress and performance testing with JMeter.",
+        ],
+        "skills": [
+            ("Manual testing", "Test planning, test case design, test execution, exploratory, functional, regression, smoke &amp; sanity, release validation, cross-device testing"),
+            ("Defect management", "Bug reports with clear steps, logs and evidence; triage and retesting; Jira, Linear, Qase"),
+            ("Mobile &amp; web", "iOS &amp; Android real devices, BrowserStack, Xcode, TestFlight, browser extensions"),
+            ("API &amp; performance", "Postman, Swagger / REST, JMeter (load, stress, performance)"),
+            ("Automation", "Robot Framework (regression automation)"),
+            ("Domains", "Crypto wallets &amp; Web3, browser extensions, consumer &amp; gaming mobile apps, customer web portals"),
+            ("Practices", "Agile/Scrum, test strategy, release sign-off, root-cause analysis, mentoring testers"),
+        ],
+    },
 }
 
 ANTIER = [
@@ -171,11 +209,10 @@ def render(v):
 {job('Software QA Automation Engineer — Pera Wallet, Algorand Foundation', 'May 2025 – Dec 2026 · Remote (contract)',
      'Non-custodial Algorand + Ethereum crypto wallet: React Native on iOS and Android, plus a browser extension')}
 {bullets(v['pera'])}
-<p class="code">{PUBLIC_CODE}</p>
 
 <div class="keep">
 {job('Senior Software Engineer – Test — Antier Solutions', 'Jul 2022 – Apr 2025 · Mohali', 'Blockchain and Web3 product development company')}
-{bullets(ANTIER)}
+{bullets(v.get('antier', ANTIER))}
 </div>
 <div class="keep">
 {job('Software QA Engineer (QA Lead) — Innow8 Apps', 'Aug 2021 – Mar 2022 · Mohali')}

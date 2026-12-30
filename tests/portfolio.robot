@@ -14,7 +14,7 @@ Home Page Shows Name, Role And Photo
     [Tags]    smoke
     Get Title    contains    ${NAME}
     Get Text    css=header.hero .role    contains    SDET
-    Get Text    css=header.hero .pill    contains    Available from
+    Get Text    css=header.hero .pill    contains    Available
     Get Element States    ${HERO_PHOTO}    contains    visible
     ${loaded}=    Evaluate JavaScript    ${HERO_PHOTO}    (img) => img.complete && img.naturalWidth > 0
     Should Be True    ${loaded}    Profile photo did not load
